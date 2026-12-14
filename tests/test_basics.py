@@ -44,26 +44,14 @@ def test_state_roundtrip_is_atomic(tmp_path):
     assert not list(tmp_path.glob(".state-*"))
 
 
-def test_timegate_summer_8_local_is_06_utc():
+def test_timegate_publishes_at_any_hour():
     data = {"published": []}
-    assert should_publish_now(utc(2026, 7, 1, 6, 5), data)  # 8:05 CEST
-    assert not should_publish_now(utc(2026, 7, 1, 5, 55), data)  # 7:55 CEST
-
-
-def test_timegate_winter_8_local_is_07_utc():
-    data = {"published": []}
-    assert not should_publish_now(utc(2026, 12, 1, 6, 5), data)  # 7:05 CET
-    assert should_publish_now(utc(2026, 12, 1, 7, 5), data)  # 8:05 CET
+    assert should_publish_now(utc(2026, 12, 1, 6, 5), data)  # 7:05 CET
+    assert should_publish_now(utc(2026, 12, 1, 21, 54), data)  # 22:54 CET
+    assert should_publish_now(utc(2026, 12, 1, 22, 16), data)  # 23:16 CET
 
 
 def test_timegate_only_once_per_day():
     data = {"published": [{"z": 1, "symbol": "H", "date": "2026-07-01"}]}
     assert not should_publish_now(utc(2026, 7, 1, 7, 5), data)  # drugi cron tego dnia
     assert should_publish_now(utc(2026, 7, 2, 6, 5), data)  # następny dzień
-
-
-def test_timegate_window_closes_at_22_local():
-    data = {"published": []}
-    assert should_publish_now(utc(2026, 7, 1, 12, 40), data)  # opóźniony cron, 14:40 CEST
-    assert should_publish_now(utc(2026, 7, 1, 19, 59), data)  # 21:59 CEST
-    assert not should_publish_now(utc(2026, 7, 1, 20, 0), data)  # 22:00 CEST

@@ -46,10 +46,13 @@ def test_happy_path_publishes_once_and_marks_state(state_file, good_article):
     assert len(rec.sent) == 1
 
 
-def test_outside_window_does_nothing(state_file, good_article):
+def test_publishes_at_night_too(state_file, good_article):
     rec = Recorder()
     assert go(state_file, lambda el, issues: good_article, rec, now=utc(2026, 7, 1, 2, 0)) == 0
-    assert rec.sent == []
+    assert rec.sent == [good_article]
+    # kolejne uruchomienie tego samego dnia lokalnego nic nie robi
+    assert go(state_file, lambda el, issues: good_article, rec, now=utc(2026, 7, 1, 9, 0)) == 0
+    assert len(rec.sent) == 1
 
 
 def test_invalid_article_three_attempts_then_notify_and_no_state_change(state_file):

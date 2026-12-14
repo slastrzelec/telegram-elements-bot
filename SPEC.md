@@ -1,7 +1,7 @@
 # Specyfikacja: bot kanału o pierwiastkach (v1)
 
 ## Cel
-Codziennie, docelowo rano (od 8:00 czasu polskiego), bot publikuje na kanale Telegram jeden artykuł popularnonaukowy o kolejnym pierwiastku chemicznym, w ustalonym stylu, bez udziału człowieka.
+Codziennie, przy pierwszym uruchomieniu danego dnia (o dowolnej porze), bot publikuje na kanale Telegram jeden artykuł popularnonaukowy o kolejnym pierwiastku chemicznym, w ustalonym stylu, bez udziału człowieka.
 
 ## Zakres v1
 W zakresie: kolejka 118 pierwiastków, generowanie, weryfikacja faktów, walidacja formatu, publikacja, powiadomienie właściciela o błędzie, harmonogram.
@@ -34,7 +34,7 @@ Polski, jeden płynny tekst, tytuł z emoji, historia i odkrywca, budowa i wła�
 - Polecenia CLI (flagi, zachowanie trybu bez interfejsu) nie były testowane na żywo; pierwszy `dry_run` jest obowiązkowy.
 - Nazwa narzędzia wyszukiwarki w API i sposób rozliczania muszą zostać potwierdzone przy pierwszym prawdziwym uruchomieniu (testy używają atrap).
 - Harmonogram GitHub Actions może się opóźnić o kilkanaście minut.
-- Cron działa w UTC i GitHub w praktyce opóźnia go o godziny albo pomija uruchomienia (obserwowane w tym repo). Dlatego wyzwalaczy jest kilka w ciągu dnia (06, 07, 09, 11, 13, 15, 17 UTC), a bramka (okno 8:00-21:59 czasu polskiego, jeden post dziennie) wybiera pierwsze udane. Godzina publikacji nie jest gwarantowana. Przy trwałej awarii (np. wyczerpany limit) właściciel dostaje do kilku powiadomień dziennie, po jednym na każde uruchomienie.
+- Cron działa w UTC i GitHub w praktyce opóźnia go o godziny albo pomija uruchomienia (obserwowane w tym repo). Dlatego wyzwalaczy jest kilka w ciągu dnia (06, 07, 09, 11, 13, 15, 17 UTC), a bramka (jeden post dziennie, bez ograniczenia pory dnia) wybiera pierwsze udane. Godzina publikacji nie jest gwarantowana. Przy trwałej awarii (np. wyczerpany limit) właściciel dostaje do kilku powiadomień dziennie, po jednym na każde uruchomienie.
 - Kolejka kończy się po 118 pierwiastkach; bot wyśle wtedy wiadomość do właściciela.
 
 ## Kryteria akceptacji
