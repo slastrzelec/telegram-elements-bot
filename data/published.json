@@ -306,6 +306,12 @@
       "symbol": "Cd",
       "date": "2026-12-07",
       "message_id": 3729
+    },
+    {
+      "z": 49,
+      "symbol": "In",
+      "date": "2026-12-15",
+      "message_id": 3736
     }
   ]
 }
