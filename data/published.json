@@ -402,6 +402,12 @@
       "symbol": "Gd",
       "date": "2026-12-30",
       "message_id": 3791
+    },
+    {
+      "z": 65,
+      "symbol": "Tb",
+      "date": "2026-12-31",
+      "message_id": 3794
     }
   ]
 }
